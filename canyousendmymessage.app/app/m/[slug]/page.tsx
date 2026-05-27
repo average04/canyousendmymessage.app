@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { LetterCard } from '@/components/letter-card';
 import { ViewTracker } from './view-tracker';
+import { ReportButton } from '@/components/report-button';
 
 export const dynamic = 'force-dynamic';
 
@@ -52,9 +53,7 @@ export default async function PermalinkPage({
           This is my handle — block future messages
         </Link>
         <span>·</span>
-        <Link href={`/m/${slug}/report`} className="underline">
-          Report this
-        </Link>
+        <ReportButton slug={slug} />
       </div>
 
       <div className="text-center mt-12">
