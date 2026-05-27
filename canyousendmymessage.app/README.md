@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# canyousendmymessage.app
 
-## Getting Started
+Anonymous messages, delivered by strangers.
 
-First, run the development server:
+## Local development
 
 ```bash
+# 1. Install
+npm install
+
+# 2. Start local Supabase
+npx supabase start
+
+# 3. Copy env vars; fill in values from `supabase start` output + your own Turnstile/OpenAI keys
+cp .env.local.example .env.local
+
+# 4. Run migrations
+npx supabase db reset
+
+# 5. Start the app
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Local Supabase Studio: http://localhost:54323
+Local inbucket (magic-link emails): http://localhost:54324
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Tests
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm test           # unit
+npm run e2e        # Playwright
+```
 
-## Learn More
+## Deployment
 
-To learn more about Next.js, take a look at the following resources:
+See [docs/superpowers/specs/](../docs/superpowers/specs/) for the design and
+[docs/superpowers/plans/](../docs/superpowers/plans/) for implementation history.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Hosted on Vercel. Environment variables are set in the Vercel dashboard from
+the list in `.env.local.example`. Supabase runs as a hosted project; migrations
+are pushed via `npx supabase db push` from a local checkout with the production
+project linked.
